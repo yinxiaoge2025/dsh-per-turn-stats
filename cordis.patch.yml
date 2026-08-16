@@ -1,0 +1,18 @@
+# dsh-per-turn-stats bundle patch: inserts the plugin row into the web profile
+# roster. Host half (exports ".") reads per-message usage from session logs and
+# serves /api/per-turn-stats/* routes; the dsh.client declaration loads the
+# browser half (exports "./client") which mounts into
+# conversation.chat.assistant-actions.
+#
+# config.pricing (per 1M tokens) enables the cost column. Values mirror the
+# pi-ai catalog cost for deepseek-v4-flash (opencode go gateway). The go plan
+# is subscription-based, so this is an estimate for reference only.
+- insert:
+    - id: per-turn-stats
+      name: 'dsh-per-turn-stats'
+      config:
+        enabled: true
+        pricing:
+          input: 0.14
+          output: 0.28
+          cacheRead: 0.0028
